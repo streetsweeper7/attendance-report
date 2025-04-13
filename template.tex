@@ -87,7 +87,7 @@
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
 \textbf{Days Present} & <<days_attended>> out of <<total_days>> \\
-\textbf{Attendance Percentage} & <<attendance_grade>>\% (Target: 91\%+) \\
+\textbf{Attendance Percentage} & <<attendance_grade>>\% (Target: 90\%+) \\
 \textbf{Status} & \textbf{ <<grade_comment>> } \\
 \textbf{Late Arrivals} & 0 days \\
 \textbf{Equivalent Half-Days (Late)} & 0 \\
@@ -126,6 +126,8 @@
 \pie[
     text=legend,
     color={blue!60, red!70, green!70, gray!50},
+    sum=auto,
+    after number=~days,
     radius=2.5
 ]{<<excused>>/Excused, <<unexcused>>/Unexcused, <<medical>>/Medical, <<other>>/Other}
 \end{tikzpicture}

@@ -57,10 +57,14 @@ for record in attendance_data:
         'attendance_grade': int(record['% Rate'] * 100),
         'grade_comment': record['Comment'], 
         'class_avg': int(record['Class Average'] * 100),
-        'excused': (record['Excused Absences'] / total_absences) * 100 if total_absences > 0 else 0,
-        'unexcused': (record['Unexcused Absences'] / total_absences) * 100 if total_absences > 0 else 0,
-        'medical': (record['Medical Absences'] / total_absences) * 100 if total_absences > 0 else 0,
-        'other': (record['Other Absences'] / total_absences) * 100 if total_absences > 0 else 0
+        'excused': (record['Excused Absences']),
+        'unexcused': (record['Unexcused Absences']),
+        'medical': (record['Medical Absences']),
+        'other': (record['Other Absences'])
+        # 'excused': (record['Excused Absences'] / total_absences) * 100 if total_absences > 0 else 0,
+        # 'unexcused': (record['Unexcused Absences'] / total_absences) * 100 if total_absences > 0 else 0,
+        # 'medical': (record['Medical Absences'] / total_absences) * 100 if total_absences > 0 else 0,
+        # 'other': (record['Other Absences'] / total_absences) * 100 if total_absences > 0 else 0
     }
 
     # Pass the context to the jinja2 template
