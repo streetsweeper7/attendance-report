@@ -23,7 +23,7 @@ def read_excel(file_path):
     return data
 
 # Read the attendance data
-attendance_data = read_excel('g1_attendance_cleaned.xlsx')
+attendance_data = read_excel('n1_attendance_cleaned_t2.xlsx')
 
 # Loop through the records and print out the pupils' names and their attendance
 for record in attendance_data:
@@ -48,7 +48,7 @@ for record in attendance_data:
     total_absences = record['Excused Absences'] + record['Unexcused Absences'] + record['Medical Absences'] + record['Other Absences']
 
     context = {
-        'student_name': f"{record['Firstname']}	{middle_name}	{record['Surname']}",
+        'student_name': f"{record['Firstname']} {middle_name} {record['Surname']}",
         'student_class': record['Grade'],
         'student_teacher': record['Teacher'],
         'student_id': record['ID'],
@@ -57,10 +57,10 @@ for record in attendance_data:
         'attendance_grade': int(record['% Rate'] * 100),
         'grade_comment': record['Comment'], 
         'class_avg': int(record['Class Average'] * 100),
-        'excused': (record['Excused Absences']),
-        'unexcused': (record['Unexcused Absences']),
-        'medical': (record['Medical Absences']),
-        'other': (record['Other Absences'])
+        'excused': int(record['Excused Absences']),
+        'unexcused': int(record['Unexcused Absences']),
+        'medical': int(record['Medical Absences']),
+        'other': int(record['Other Absences'])
         # 'excused': (record['Excused Absences'] / total_absences) * 100 if total_absences > 0 else 0,
         # 'unexcused': (record['Unexcused Absences'] / total_absences) * 100 if total_absences > 0 else 0,
         # 'medical': (record['Medical Absences'] / total_absences) * 100 if total_absences > 0 else 0,
@@ -87,7 +87,7 @@ for record in attendance_data:
     rendered_template = template.render(context)
 
     # Save the rendered template to a file
-    output_file = f"output/temp/{record['Firstname']}_{record['Surname']}_attendance.tex"
+    output_file = f"output/temp/{record['ID']}_{record['Surname']}_attendance.tex"
 
     # Generate a pdf from the rendered tex usind pdflatex
     with open(output_file, 'w') as f:
@@ -96,8 +96,8 @@ for record in attendance_data:
 
     # Use pdflatex to generate a pdf from the output_file
     # pdflatex output_file
-    os.system(f"pdflatex -interaction=nonstopmode -output-directory=output/final {output_file} > /dev/null 2>&1")
-
+    # os.system(f"pdflatex -inxeraction=nonstopmode -output-directory=output/final {output_file} > /dev/null 2>&1")
+    os.system(f"pdflatex -inxeraction=nonstopmode -output-directory=output/final {output_file}")
     # pdflatex_command = f"pdflatex {output_file}"
     # os.system(pdflatex_command)
 

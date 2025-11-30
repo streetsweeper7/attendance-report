@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tabularray}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{booktabs}
+% \maketitle
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{pgfplots}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{pgf-pie}
+\usepackage{pifont}
+\usepackage{ifthen}
+
+\pgfplotsset{compat=1.18}
+
+% Colors
+\definecolor{schoolblue}{RGB}{0,73,144}
+\definecolor{lightgray}{RGB}{240,240,240}
+
+% Section formatting
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{schoolblue}}
+  {}{0em}{}[\titlerule]
+  
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{schoolblue}}
+  {}{0em}{}
+  
+% Custom checkbox
+% \newcommand{\checkbox}{$\square$}
+\newcommand{\checkbox}{\ding{113}}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\textbf{Kondwani Kindergarten}}
+\fancyhead[R]{\textbf{Attendance \& Behavioral Report}}
+\fancyfoot[C]{Page \thepage}
+\fancyfoot[R]{Academic Year: 2025}
+
+\begin{document}
+
+% Title
+\begin{center}
+    % School logo would go here
+    \includegraphics[width=5.5cm]{png_logo_kk.png}\\[0.1cm]
+    % {\huge\bfseries\color{schoolblue} KONDWANI KINDERGARTEN }\\[0.3cm]
+    {\Large\textbf{End of Term Attendance and Behavioral Report}} \\
+    {\large Term: \underline{Two (2)} \hspace{1cm} Academic year: \underline{2025}}
+\end{center}
+
+\vspace{0.3cm}
+
+% Student Information
+\begin{tblr}{
+    width=\textwidth,
+    colspec={|X[1,l]|X[1.5,l]|X[1,l]|X[1.5,l]|},
+    row{1}={font=\bfseries\color{white}, bg=schoolblue},
+    hlines,
+    vlines,
+}
+    \SetCell[c=4]{c} STUDENT INFORMATION \\
+    Student Name & \SetCell[c=3]{l} Nancy  Bilika\\
+    Grade/Year & Grade 6 & Class Teacher & Ms Violet Mumba\\
+    Student ID & KK25133 & House/Advisory Group & \\
+\end{tblr}
+
+\vspace{0.3cm}
+
+% Attendance Summary
+\section{ATTENDANCE SUMMARY}
+
+% or green if needed
+\newcommand{\highlight}[1]{\textbf{\textcolor{red}{#1}}}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Days Present} & 39 out of 54 \\
+\textbf{Attendance Percentage} & 72\% (Target: 90\%+) \\
+\textbf{Status} & \textbf{ FAIL } \\
+\textbf{Late Arrivals} & 0 days \\
+\textbf{Equivalent Half-Days (Late)} & 0 \\
+\textbf{Absence Trend} & Consistent \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.5cm}
+% \noindent
+% \begin{minipage}{0.48\linewidth}
+% \begin{center}
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=.4cm,
+%     width=\linewidth,
+%     height=6cm,
+%     ymin=0, ymax=100,
+%     ylabel={Attendance (\%)},
+%     symbolic x coords={Student, Class Avg, Threshold},
+%     xtick=data,
+%     nodes near coords,
+%     every node near coord/.append style={font=\small},
+%     enlarge x limits=0.3,
+%     title={Attendance Overview},
+% ]
+% \addplot coordinates {(Student, 72) (Class Avg, 93) (Threshold, 90)};
+% \end{axis}
+% \end{tikzpicture}
+% \end{center}
+% \end{minipage}
+% \hfill
+% 
+% \begin{minipage}{0.48\linewidth}
+% \begin{center}
+% \begin{tikzpicture}
+% \pie[
+%     text=legend,
+%     color={blue!60, red!70, green!70, gray!50},
+%     sum=auto,
+%     after number=~days,
+%     radius=2.5
+% ]{0/Excused, 15/Unexcused, 0/Medical, 0/Other}
+% \end{tikzpicture}
+% \end{center}
+% \end{minipage}
+% 
+% % -----------------------------
+\noindent
+\begin{minipage}{0.48\linewidth}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=.4cm,
+    width=\linewidth,
+    height=6cm,
+    ymin=0, ymax=100,
+    ylabel={Attendance (\%)},
+    symbolic x coords={Student, Class Avg, Threshold},
+    xtick=data,
+    nodes near coords,
+    every node near coord/.append style={font=\small},
+    enlarge x limits=0.3,
+    title={Attendance Overview},
+]
+\addplot coordinates {(Student, 72) (Class Avg, 93) (Threshold, 90)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\hfill
+% Calculate total absences and use ifthenelse
+\newcommand{\totalabsences}{15}
+\begin{minipage}{0.48\linewidth}
+\begin{center}
+\ifthenelse{\totalabsences > 0}{
+    \begin{tikzpicture}
+    \pie[
+        text=legend,
+        color={blue!60, red!70, green!70, gray!50},
+        sum=auto,
+        after number=~days,
+        radius=2.0
+    ]{0/Excused, 15/Unexcused, 0/Medical, 0/Other}
+    \end{tikzpicture}
+}{
+    \textit{No absences recorded.}
+}
+\end{center}
+\end{minipage}
+% ----------------------------
+\vspace{1.8cm}
+\begin{tblr}{
+    width=\textwidth,
+    colspec={|X|},
+    row{1}={font=\bfseries\color{white}, bg=schoolblue, c},
+    hlines,
+    vlines,
+}
+    ATTENDANCE COMMENTS \& ACTION PLAN (IF APPLICABLE) \\
+    \SetCell[r=4]{l} \vspace{3cm} \\
+    \\
+    \\
+    \\
+\end{tblr}
+
+\vspace{3.5cm}
+
+% School Name 
+\section{BEHAVIORAL ASSESSMENT}
+
+\subsection{Classroom Conduct}
+
+\begin{tblr}{
+    width=\textwidth,
+    colspec={|X[3,l]|X[1,c]|X[1,c]|X[1,c]|X[1,c]|X[1,c]|},
+    row{1}={font=\bfseries\color{white}, bg=schoolblue},
+    hlines,
+    vlines,
+}
+    Aspect & Excellent & Good & Satisfactory & Needs Improvement & Poor \\
+    Follows classroom rules & \checkbox & \checkbox & \checkbox & \checkbox & \checkbox \\
+    Respects peers and staff & \checkbox & \checkbox & \checkbox & \checkbox & \checkbox \\
+    Participates in discussions & \checkbox & \checkbox & \checkbox & \checkbox & \checkbox \\
+    Completes tasks on time & \checkbox & \checkbox & \checkbox & \checkbox & \checkbox \\
+    Demonstrates focus & \checkbox & \checkbox & \checkbox & \checkbox & \checkbox \\
+    Takes responsibility & \checkbox & \checkbox & \checkbox & \checkbox & \checkbox \\
+\end{tblr}
+
+\vspace{0.5cm}
+
+\begin{tblr}{
+    width=\textwidth,
+    colspec={|X|},
+    row{1}={font=\bfseries\color{white}, bg=schoolblue, c},
+    hlines,
+    vlines,
+}
+    CLASSROOM CONDUCT COMMENTS \\
+    \SetCell[r=3]{l} \vspace{2cm} \\
+    \\
+    \\
+\end{tblr}
+
+\vspace{0.5cm}
+
+% Overall Assessment
+\section{OVERALL ASSESSMENT}
+
+\begin{tblr}{
+    width=\textwidth,
+    colspec={|X|},
+    row{1}={font=\bfseries\color{white}, bg=schoolblue, c},
+    hlines,
+    vlines,
+}
+    BEHAVIORAL GRADE \\
+    \checkbox~Outstanding \hspace{1cm} \checkbox~Very Good \hspace{1cm} \checkbox~Good \hspace{1cm} \checkbox~Satisfactory \hspace{1cm} \checkbox~Needs Improvement \\
+\end{tblr}
+
+\vspace{0.5cm}
+
+\vspace{0.8cm}
+
+% Signatures
+\section{SIGNATURES}
+
+\begin{tblr}{
+    width=\textwidth,
+    colspec={|X[1,l]|X[2,l]|X[1,l]|X[2,l]|},
+    hlines,
+    vlines,
+}
+    Class Teacher & \underline{\hspace{5cm}} & Date & \underline{\hspace{3cm}} \\
+    Principal & \underline{\hspace{5cm}} & Date & \underline{\hspace{3cm}} \\
+    Parent/Guardian & \underline{\hspace{5cm}} & Date & \underline{\hspace{3cm}}
+\end{tblr}
+
+\vspace{0.8cm}
+
+% Footer note
+\begin{center}
+    \fbox{\begin{minipage}{0.9\textwidth}
+        \small\textit{This report is part of the student's official record. Please contact (077) 178-8295 with any questions or concerns.}
+    \end{minipage}}
+\end{center}
+
+\end{document}

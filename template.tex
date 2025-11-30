@@ -19,6 +19,7 @@
 \usepackage[table]{xcolor}
 \usepackage{pgf-pie}
 \usepackage{pifont}
+\usepackage{ifthen}
 
 \pgfplotsset{compat=1.18}
 
@@ -57,7 +58,7 @@
     \includegraphics[width=5.5cm]{png_logo_kk.png}\\[0.1cm]
     % {\huge\bfseries\color{schoolblue} KONDWANI KINDERGARTEN }\\[0.3cm]
     {\Large\textbf{End of Term Attendance and Behavioral Report}} \\
-    {\large Term: \underline{One (1)} \hspace{1cm} Academic year: \underline{2025}}
+    {\large Term: \underline{Two (2)} \hspace{1cm} Academic year: \underline{2025}}
 \end{center}
 
 \vspace{0.3cm}
@@ -96,6 +97,52 @@
 \end{tabularx}
 
 \vspace{0.5cm}
+% \noindent
+% \begin{minipage}{0.48\linewidth}
+% \begin{center}
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=.4cm,
+%     width=\linewidth,
+%     height=6cm,
+%     ymin=0, ymax=100,
+%     ylabel={Attendance (\%)},
+%     symbolic x coords={Student, Class Avg, Threshold},
+%     xtick=data,
+%     nodes near coords,
+%     every node near coord/.append style={font=\small},
+%     enlarge x limits=0.3,
+%     title={Attendance Overview},
+% ]
+% \addplot coordinates {(Student, <<attendance_grade>>) (Class Avg, <<class_avg>>) (Threshold, 90)};
+% \end{axis}
+% \end{tikzpicture}
+% \end{center}
+% \end{minipage}
+% \hfill
+% <% set ta = excused + unexcused + medical + other %><% if ta > 0 %>
+% \begin{minipage}{0.48\linewidth}
+% \begin{center}
+% \begin{tikzpicture}
+% \pie[
+%     text=legend,
+%     color={blue!60, red!70, green!70, gray!50},
+%     sum=auto,
+%     after number=~days,
+%     radius=2.5
+% ]{<<excused>>/Excused, <<unexcused>>/Unexcused, <<medical>>/Medical, <<other>>/Other}
+% \end{tikzpicture}
+% \end{center}
+% \end{minipage}
+% <% else %>
+% \begin{minipage}{0.48\linewidth}
+% \begin{center}
+% \textit{No absences recorded.}
+% \end{center}
+% \end{minipage}
+% <% endif %>
+% % -----------------------------
 \noindent
 \begin{minipage}{0.48\linewidth}
 \begin{center}
@@ -112,7 +159,7 @@
     nodes near coords,
     every node near coord/.append style={font=\small},
     enlarge x limits=0.3,
-    title={Attendance Overview },
+    title={Attendance Overview},
 ]
 \addplot coordinates {(Student, <<attendance_grade>>) (Class Avg, <<class_avg>>) (Threshold, 90)};
 \end{axis}
@@ -120,21 +167,27 @@
 \end{center}
 \end{minipage}
 \hfill
+% Calculate total absences and use ifthenelse
+\newcommand{\totalabsences}{<<excused + unexcused + medical + other>>}
 \begin{minipage}{0.48\linewidth}
 \begin{center}
-\begin{tikzpicture}
-\pie[
-    text=legend,
-    color={blue!60, red!70, green!70, gray!50},
-    sum=auto,
-    after number=~days,
-    radius=2.5
-]{<<excused>>/Excused, <<unexcused>>/Unexcused, <<medical>>/Medical, <<other>>/Other}
-\end{tikzpicture}
+\ifthenelse{\totalabsences > 0}{
+    \begin{tikzpicture}
+    \pie[
+        text=legend,
+        color={blue!60, red!70, green!70, gray!50},
+        sum=auto,
+        after number=~days,
+        radius=2.0
+    ]{<<excused>>/Excused, <<unexcused>>/Unexcused, <<medical>>/Medical, <<other>>/Other}
+    \end{tikzpicture}
+}{
+    \textit{No absences recorded.}
+}
 \end{center}
 \end{minipage}
-\vspace{1.2cm}
-
+% ----------------------------
+\vspace{1.8cm}
 \begin{tblr}{
     width=\textwidth,
     colspec={|X|},
